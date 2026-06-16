@@ -1,0 +1,50 @@
+name: Build Android APK
+
+# Se déclenche automatiquement à chaque envoi sur la branche "main",
+# et peut aussi être lancé manuellement depuis l'onglet "Actions" de GitHub.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+
+      - name: Installation de Java (requis par Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Installation de Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.29.3'
+          channel: 'stable'
+
+      - name: Génération des fichiers de plateforme Android
+        run: flutter create . --platforms=android --org com.mystockapp --project-name mystockapp
+
+      - name: Ajout de la permission Internet dans AndroidManifest.xml
+        run: |
+          sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android">#<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />#' android/app/src/main/AndroidManifest.xml
+          cat android/app/src/main/AndroidManifest.xml
+
+      - name: Installation des dépendances
+        run: flutter pub get
+
+      - name: Compilation de l'APK (release)
+        run: flutter build apk --release
+
+      - name: Publication de l'APK comme artefact téléchargeable
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
