@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  IMPORTANT :
+  Ce fichier est un MODÈLE. Après avoir exécuté `flutter create .` (voir documentation
+  d'installation), un fichier AndroidManifest.xml sera généré automatiquement.
+  Il faudra y ajouter manuellement la ligne <uses-permission android:name="android.permission.INTERNET" />
+  et, si votre boutique utilise HTTP (sans certificat SSL), l'attribut
+  android:usesCleartextTraffic="true" sur la balise <application>.
+  Ce fichier complet est fourni à titre de référence / modèle prêt à copier.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Nécessaire pour toutes les requêtes API vers PrestaShop -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="MyStockApp"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="false">
+        <!--
+          Si votre boutique n'a PAS de certificat HTTPS valide (déconseillé),
+          passez android:usesCleartextTraffic="true" ci-dessus.
+          Pour une utilisation normale avec HTTPS, laissez "false".
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>
